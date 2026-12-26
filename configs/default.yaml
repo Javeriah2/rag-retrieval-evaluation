@@ -1,0 +1,18 @@
+# Settings from the coursework report (Table 2), so its scores can be reproduced.
+seed: 42
+
+bm25:
+  k1: 0.9
+  b: 0.4
+
+dense:
+  model: sentence-transformers/msmarco-MiniLM-L6-cos-v5
+  max_seq_length: 512
+  batch_size: 64
+
+fusion:
+  k: 60
+  weights: [1.0, 1.0]   # BM25, dense
+
+retrieval:
+  depth: 100            # results kept per question

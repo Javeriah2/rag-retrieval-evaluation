@@ -1,0 +1,65 @@
+# --- Secrets and API keys ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+secrets.*
+credentials*.json
+*api_key*
+*api-key*
+*apikey*
+kaggle.json
+.streamlit/secrets.toml
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Vector database and search index files ---
+/indexes/
+/qdrant_storage/
+/qdrant_data/
+/chroma_db/
+*.faiss
+*.sqlite3
+
+# --- Private and downloaded data (papers are re-fetched from arXiv IDs) ---
+/data/
+/private/
+*.pdf
+
+# --- Models and experiment outputs ---
+/models/
+/runs/
+/scratch/
+*.safetensors
+*.gguf
+*.npy
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Logs, editors, operating system ---
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Personal Claude Code settings (shared agents in .claude/agents are kept) ---
+.claude/settings.local.json
+.claude/agent-memory-local/
