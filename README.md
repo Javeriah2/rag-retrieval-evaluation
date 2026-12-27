@@ -4,7 +4,8 @@ A RAG system can only answer well if it first finds the right passage. This proj
 keyword (BM25), dense and hybrid retrieval on 3,452 real questions, then fine-tunes the dense
 model and asks: **does hybrid search still help once the dense retriever is strong?**
 
-It covers the retrieval half of RAG. There is no answer generation here.
+It also includes a trained router that picks the best search method for each question, and a demo that
+answers questions with a local Qwen model.
 
 ## Findings
 
@@ -14,6 +15,8 @@ It covers the retrieval half of RAG. There is no answer generation here.
    even when it is the weaker system, so it can push correct passages down.
 3. **There is a trade-off.** The fine-tuned hybrid still had the highest recall, which matters if a
    reranker follows.
+4. **Choosing per question beat combining.** A small router that picks BM25 or dense for each question
+   scored 0.880, against 0.866 for hybrid (zero-shot model, 1,726 unseen questions).
 
 ## Results
 
@@ -44,6 +47,35 @@ differently. It was also about 28x faster on the same laptop (400 questions: 15.
 
 Tuning the BM25 weight on half of the questions and testing on the other half made no significant
 difference for the zero-shot model (0.867, against 0.866 with equal weights).
+
+### Router
+
+A logistic regression model looks at both result lists (score gaps, overlap, question length) and
+picks one. It was trained on half of the questions and tested on the other half, using the zero-shot
+dense model.
+
+| System | nDCG@10 | Recall@10 | Recall@100 | MRR@10 |
+|---|---|---|---|---|
+| BM25 | 0.803 | 0.889 | 0.961 | 0.786 |
+| Dense | 0.835 | 0.905 | 0.968 | 0.820 |
+| Hybrid | 0.866 | **0.954** | **0.992** | 0.846 |
+| **Router** | **0.880** | 0.933 | 0.977 | **0.870** |
+| Perfect router (upper limit) | 0.924 | 0.971 | 0.992 | 0.916 |
+
+The router's nDCG@10 is significantly higher than the other three (p < 0.05), and it beat dense and
+hybrid in all 20 repeated random splits. Hybrid still has better recall. The router needs both
+searches to run first, so it improves ranking, not speed. It has not been tested with the fine-tuned
+model.
+
+### Demo
+
+`app.py` shows the answer, the passages used, which search was chosen and the time taken. On a laptop
+CPU (i5-1235U) with `qwen3:1.7b`, the median was 14.1 s per question over 10 unseen questions
+([answers](results/demo_latency.json)). Nearly all of that is the language model.
+
+Citations are checked to make sure they point to a real passage, not that the passage supports the
+claim. Answers can still be wrong: in the timed run, the model credited Einstein with proposing that
+electrons behave like waves.
 
 ## How it works
 
@@ -76,6 +108,15 @@ uv run python scripts/finetune.py
 uv run python scripts/run_experiments.py --finetuned models/minilm-nq
 ```
 
+To train the router and start the demo, install [Ollama](https://ollama.com) and run:
+
+```
+ollama pull qwen3:1.7b
+uv run python scripts/build_index.py
+uv run python scripts/train_router.py
+uv run python app.py
+```
+
 Run the tests with `uv run pytest`.
 
 ## Limitations
@@ -86,8 +127,10 @@ Run the tests with `uv run pytest`.
 - Training and test questions both come from Natural Questions, so gains may not carry over to other
   topics.
 - Fine-tuning was run once, with one seed.
+- Answer quality has not been measured, only retrieval quality and speed.
 
 ## Background
 
 This began as university coursework: a partial replication of Abirami et al., "Evaluating lexical,
-dense, and hybrid retrieval pipelines for RAG" (IEEE PuneCon 2025). Fine-tuning is my extension.
+dense, and hybrid retrieval pipelines for RAG" (IEEE PuneCon 2025). Fine-tuning, the router and the demo are
+extensions.

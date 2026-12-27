@@ -4,9 +4,11 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "bm25s>=0.3.17",
+    "gradio>=6.34.0",
     "numpy>=2.5.5",
     "pyyaml>=6.0.5",
     "ranx==0.3.21",
+    "scikit-learn>=1.10.0",
     "sentence-transformers[train]==5.7.0",
 ]
 

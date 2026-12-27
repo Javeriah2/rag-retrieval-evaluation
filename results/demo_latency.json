@@ -1,0 +1,76 @@
+{
+  "model": "qwen3:1.7b",
+  "median_seconds": 14.100000000000001,
+  "answers": [
+    {
+      "question": "what is the process to become a santero",
+      "answer": "The process to become a Santero or Santera involves an intensive week-long initiation process where the initiate learns ritual skills and moral behavior informally and nonverbally. The process includes a cleansing ritual, where the Padrino cleanses the head with special herbs and water, followed by four major initiation rituals: obtaining the elekes, receiving Los Guerreros, making Och\u00e1, and Asiento [1].",
+      "route": "Router chose: Dense (similar meaning)",
+      "timing": "Search 0.04 s, answer 19.2 s",
+      "seconds": 19.3
+    },
+    {
+      "question": "who proposed that electrons behave like waves and particles",
+      "answer": "The idea that electrons behave like waves and particles was proposed by Albert Einstein [3].",
+      "route": "Router chose: Dense (similar meaning)",
+      "timing": "Search 0.04 s, answer 21.3 s",
+      "seconds": 21.5
+    },
+    {
+      "question": "give the formula for the following substance carbonic acid",
+      "answer": "The formula for carbonic acid is H2CO3 [1].",
+      "route": "Router chose: BM25 (matching words)",
+      "timing": "Search 0.04 s, answer 12.7 s",
+      "seconds": 12.9
+    },
+    {
+      "question": "where is the world's highest battlefield located",
+      "answer": "The world's highest battlefield is located in the Siachen Glacier region, where Pakistan and India have fought intermittently since April 1984 [1].",
+      "route": "Router chose: Dense (similar meaning)",
+      "timing": "Search 0.04 s, answer 9.8 s",
+      "seconds": 10.0
+    },
+    {
+      "question": "who has become the new chairman of sebi",
+      "answer": "The passage does not mention any information about the new chairman of SEBI. I can't answer that from the passages I found.",
+      "route": "Router chose: BM25 (matching words)",
+      "timing": "Search 0.04 s, answer 14.8 s",
+      "seconds": 14.9
+    },
+    {
+      "question": "what is the origin of the name marvin",
+      "answer": "The name Marvin is a male given name derived from the Welsh name Mervyn [1]. It is also found as a surname, and Marven is a variant form.",
+      "route": "Router chose: Dense (similar meaning)",
+      "timing": "Search 0.04 s, answer 11.9 s",
+      "seconds": 12.1
+    },
+    {
+      "question": "when did the movie princess bride come out",
+      "answer": "The movie The Princess Bride was released in the United States on September 25, 1987 [2].",
+      "route": "Router chose: Dense (similar meaning)",
+      "timing": "Search 0.04 s, answer 14.2 s",
+      "seconds": 14.3
+    },
+    {
+      "question": "what is the name of the gap between two front teeth",
+      "answer": "The gap between two front teeth is called a diastema [1]. This occurs due to an imbalance in the relationship between the jaw and the size of the teeth.",
+      "route": "Router chose: BM25 (matching words)",
+      "timing": "Search 0.04 s, answer 17.9 s",
+      "seconds": 18.0
+    },
+    {
+      "question": "who was the bad guy in silence of the lambs",
+      "answer": "The bad guy in The Silence of the Lambs was Buffalo Bill, played by Frank Theodore \"Ted\" Levine [2].",
+      "route": "Router chose: BM25 (matching words)",
+      "timing": "Search 0.04 s, answer 12.1 s",
+      "seconds": 12.3
+    },
+    {
+      "question": "who wrote papa got a brand new bag",
+      "answer": "The song \"Papa's Got a Brand New Bag\" was written by James Brown [1].",
+      "route": "Router chose: Dense (similar meaning)",
+      "timing": "Search 0.04 s, answer 13.7 s",
+      "seconds": 13.9
+    }
+  ]
+}

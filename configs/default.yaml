@@ -16,3 +16,7 @@ fusion:
 
 retrieval:
   depth: 100            # results kept per question
+
+generation:
+  model: qwen3:1.7b     # run by Ollama
+  passages: 5           # passages given to the model
