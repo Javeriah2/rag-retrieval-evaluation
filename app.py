@@ -8,6 +8,7 @@ import gradio as gr
 from rag.config import load_config
 from rag.pipeline import METHODS, Pipeline
 from rag.schema import Chunk
+from ui import CSS, HEADER, THEME
 
 NAMES = {"bm25": "BM25 (matching words)", "dense": "Dense (similar meaning)", "hybrid": "Hybrid"}
 EXAMPLES = [
@@ -19,13 +20,17 @@ EXAMPLES = [
 
 def show_evidence(chunks: list[Chunk], cited: list[int]) -> str:
     # Passages are escaped, so any HTML inside them is shown as plain text.
-    blocks = []
+    cards = []
     for i, chunk in enumerate(chunks, start=1):
-        label = " (cited)" if i in cited else ""
-        blocks.append(
-            f"<p><b>[{i}] {html.escape(chunk.title)}{label}</b><br>{html.escape(chunk.text)}</p>"
+        is_cited = i in cited
+        cards.append(
+            f'<div class="card{" cited" if is_cited else ""}"><header>'
+            f'<span class="num">[{i}]</span>'
+            f'<span class="title">{html.escape(chunk.title)}</span>'
+            f"{'<span class="tag">cited</span>' if is_cited else ''}"
+            f"</header><p>{html.escape(chunk.text)}</p></div>"
         )
-    return "".join(blocks)
+    return "".join(cards)
 
 
 def build_app(pipeline: Pipeline) -> gr.Blocks:
@@ -51,21 +56,20 @@ def build_app(pipeline: Pipeline) -> gr.Blocks:
             show_evidence(found.chunks, reply.cited),
         )
 
-    with gr.Blocks(title="RAG retrieval demo") as app:
-        gr.Markdown(
-            "# RAG retrieval demo\n"
-            "Answers questions from 15,000 Wikipedia passages, using a local Qwen model."
+    with gr.Blocks(title="RAG Retrieval Console") as app:
+        gr.HTML(HEADER)
+        question = gr.Textbox(
+            label="$ query", placeholder="ask something, then press Enter", max_length=300
         )
-        question = gr.Textbox(label="Question", max_length=300)
-        method = gr.Radio(list(METHODS), value="router", label="Search method")
-        button = gr.Button("Ask", variant="primary")
-        reply = gr.Textbox(label="Answer", lines=3)
+        method = gr.Radio(list(METHODS), value="router", label="--search-method")
+        button = gr.Button("run query ⏎", variant="primary")
+        gr.Examples(EXAMPLES, inputs=question, label="try one")
+        reply = gr.Textbox(label="stdout · answer", lines=3)
         with gr.Row():
-            route = gr.Textbox(label="Search used")
-            timing = gr.Textbox(label="Time taken")
-        gr.Markdown("### Evidence")
+            route = gr.Textbox(label="route")
+            timing = gr.Textbox(label="latency")
+        gr.Markdown("### // retrieved evidence")
         evidence = gr.HTML()
-        gr.Examples(EXAMPLES, inputs=question)
 
         outputs = [reply, route, timing, evidence]
         button.click(answer, [question, method], outputs, api_name="ask")
@@ -74,4 +78,4 @@ def build_app(pipeline: Pipeline) -> gr.Blocks:
 
 
 if __name__ == "__main__":
-    build_app(Pipeline.load(load_config())).launch()
+    build_app(Pipeline.load(load_config())).launch(theme=THEME, css=CSS)
