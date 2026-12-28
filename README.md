@@ -129,8 +129,4 @@ Run the tests with `uv run pytest`.
 - Fine-tuning was run once, with one seed.
 - Answer quality has not been measured, only retrieval quality and speed.
 
-## Background
 
-This began as university coursework: a partial replication of Abirami et al., "Evaluating lexical,
-dense, and hybrid retrieval pipelines for RAG" (IEEE PuneCon 2025). Fine-tuning, the router and the demo are
-extensions.
